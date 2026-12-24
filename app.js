@@ -60,10 +60,9 @@ function render() {
   } else if (game === 'password') {
     const list = el('ol', 'clues');
     item.clues.slice(0, clues).forEach(c => list.append(el('li', '', c)));
-    stage.append(el('p', '', `Clue ${clues} of ${item.clues.length}`), list);
-    if (revealed) stage.append(el('p', 'answer', 'Sagot: ' + item.word));
-    reveal.hidden = revealed;
-    reveal.textContent = clues < item.clues.length ? 'Isa pang clue' : 'Ipakita ang sagot';
+    stage.append(el('p', 'answer', 'Sagot: ' + item.word), el('p', '', `Clue ${clues} of ${item.clues.length}`), list);
+    reveal.hidden = clues >= item.clues.length;
+    reveal.textContent = 'Isa pang clue';
   } else if (game === 'songs') {
     const lyrics = el('p', 'big', item.lyrics), title = el('p', 'big title', item.title);
     stage.append(lyrics, title);
@@ -129,7 +128,7 @@ $('back').onclick = () => show('home');
 $('start').onclick = start;
 $('next').onclick = next;
 $('reveal').onclick = () => {
-  if (game === 'password' && clues < item.clues.length) clues++; else revealed = true;
+  if (game === 'password') clues++; else revealed = true;
   render();
 };
 $('pause').onclick = () => { $('paused').hidden = false; $('resume').focus(); };
