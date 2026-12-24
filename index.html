@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14213f">
+<meta name="description" content="Mga larong pampasko para sa buong barkada at pamilya.">
+<title>Pasko Palaro</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path fill='%23ffc53d' d='M50 4l13 31 33 3-25 22 8 33-29-18-29 18 8-33L4 38l33-3z'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home" class="screen">
+  <header>
+    <svg class="parol" viewBox="0 0 120 150" aria-hidden="true">
+      <circle cx="60" cy="58" r="52" fill="none" stroke="#ffc53d" stroke-width="3"/>
+      <path fill="#ef4a5b" d="M60 8l12 34 36 1-29 22 10 35-29-21-29 21 10-35-29-22 36-1z"/>
+      <path fill="#ffc53d" d="M60 34l6 17 18 0-14 11 5 18-15-11-15 11 5-18-14-11 18 0z"/>
+      <path stroke="#35b58a" stroke-width="4" stroke-linecap="round" d="M32 106l-6 34M40 110l-2 34M88 106l6 34M80 110l2 34"/>
+    </svg>
+    <h1>Pasko Palaro</h1>
+    <p>Pumili ng laro</p>
+  </header>
+  <nav id="games" aria-label="Mga laro"></nav>
+  <label class="test"><span><b>Test mode</b><small>Mga halimbawa lang, walang spoiler</small></span><input type="checkbox" id="test" role="switch"></label>
+</main>
+
+<main id="intro" class="screen" hidden>
+  <button class="ghost" id="back">← Mga laro</button>
+  <div class="center"><h1 id="introName"></h1><p id="introHow"></p><p class="badge" hidden>Test mode: halimbawa lang</p></div>
+  <button class="primary" id="start">Start game</button>
+</main>
+
+<main id="play" class="screen" hidden>
+  <div class="bar"><button class="ghost" id="quit">Quit</button><span id="playName"></span><button class="ghost" id="pause">Pause</button></div>
+  <p class="badge" hidden>Test mode</p>
+  <section id="stage" aria-live="polite"></section>
+  <div class="actions"><button class="secondary" id="reveal"></button><button class="primary" id="next">Next →</button></div>
+  <div id="paused" hidden><h2>Naka-pause</h2><p>Walang lalabas hangga't hindi kayo handa.</p><button class="primary" id="resume">Ituloy ang laro</button></div>
+</main>
+
+<dialog id="confirm">
+  <h2>Quit the game?</h2>
+  <p>Matatapos ang session at hindi matatandaan kung alin ang mga lumabas na.</p>
+  <button class="primary" id="stay">Ituloy ang laro</button>
+  <button class="secondary" id="leave">Oo, quit na</button>
+</dialog>
+<script src="samples.js"></script>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
